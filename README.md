@@ -10,7 +10,7 @@ per-step metrics of every run, the configuration of every run, the 15 final
 checkpoints, and the scripts that turn those records into the tables and figures
 of the manuscript.
 
-Archived releases: `v1.0.1`&ndash;`v1.0.4`, concept DOI [10.5281/zenodo.23957416](https://doi.org/10.5281/zenodo.23957416) (resolves to the latest version).
+Archived releases: `v1.0.1`&ndash;`v1.0.5`, concept DOI [10.5281/zenodo.23957416](https://doi.org/10.5281/zenodo.23957416) (resolves to the latest version).
 
 ## Layout
 
@@ -18,10 +18,9 @@ Archived releases: `v1.0.1`&ndash;`v1.0.4`, concept DOI [10.5281/zenodo.23957416
 ├── phase*/                  per-run outputs: metrics_*.csv, config.json, checkpoints
 ├── *.py                     training and analysis scripts (one per experiment)
 ├── paper/
-│   ├── main.qmd             manuscript source
+│   ├── main.qmd             manuscript source (tables and figures are generated in-code here)
 │   ├── data/                compact analysis-ready CSV/JSON
-│   ├── figures/             vector PDFs and PNG previews
-│   ├── code/                make_data.py, figures.py, training/ (14 scripts)
+│   ├── code/                make_data.py, training/ (14 scripts)
 │   ├── _extensions/computo  vendored Computo Quarto extension
 │   └── environment.yml      conda environment for the paper
 ├── TRAINING_CONFIGS.md      executed settings of every run
@@ -36,9 +35,9 @@ first use.
 ```bash
 conda env create -f paper/environment.yml
 conda activate computo-training-transitions
-python paper/code/make_data.py     # phase*/ -> paper/data/
-python paper/code/figures.py       # paper/data/ -> paper/figures/
-cd paper && quarto render main.qmd
+cd paper && quarto render main.qmd   # every table and figure is generated inside the notebook from data/
+# optional: rebuild paper/data/ from the raw phase*/ archives first
+python paper/code/make_data.py
 ```
 
 The manuscript is rendered with the Computo Quarto extension, vendored in

@@ -22,32 +22,34 @@ author:
         city: "Changsha"
         country: "China"
 
-date: "2026-11-05"
+date: "2026-12-01"
 date-format: "YYYY-MM-DD"
-date-modified: "2026-11-05"
+date-modified: "2026-12-01"
 
 abstract: |
   Are order parameters for training phase transitions architecture-independent?
-  We hold the measurement fixed and vary the architecture: one definition of the
-  thermodynamic observables (internal energy, normalised weight-histogram entropy,
-  and free energy), one scanning protocol and one fitting routine, applied to three
-  systems — a ConvNet on CIFAR-10, and a Transformer and an MLP on modular
-  arithmetic — each scanned over a logarithmic grid of learning rates with three
-  seeds and complete checkpoint records.
+  We test this by fixing the entire measurement pipeline — the definition of the
+  thermodynamic observables (internal energy, normalised weight-histogram entropy
+  and free energy), the learning-rate scan, and the fitting and bootstrap routines
+  — and varying only the architecture. Three systems are compared: a ConvNet on
+  CIFAR-10, and a Transformer and an MLP on modular arithmetic, each scanned over
+  a logarithmic grid of learning rates with three seeds and complete checkpoint
+  records.
 
-  In the ConvNet a sharp entropy instability appears at $\eta \approx 0.035$. It
-  carries three independent signatures — entropy collapse, a peak in seed-to-seed
-  susceptibility, and coexistence of branches — and it survives a twentyfold change
-  in weight decay, while a weight decay of 1.0 destroys the trainable phase and
-  serves as a negative control. The same order parameter fails elsewhere: in the
-  Transformer it is inverted, and in the MLP it is flat while accuracy stays high
-  and stable wherever training succeeds. Behavioural transitions are present in all
-  three systems; the entropy order parameter responds to them in only one.
+  In the ConvNet the weight-histogram entropy collapses sharply near
+  $\eta \approx 0.035$, with three mutually reinforcing signatures and a location
+  stable across a twentyfold range of weight decay; a much larger weight decay
+  instead destroys training, showing that a high order parameter alone is not
+  evidence of a transition. The same observable does not track the other two
+  systems: on modular arithmetic it moves opposite to the learning rate in the
+  Transformer and stays essentially flat in the MLP, although both undergo sharp
+  behavioural transitions. The order parameter is therefore architecture-conditional
+  rather than universal.
 
-  A second-order free-energy expansion of stochastic gradient descent reproduces the
-  qualitative direction but misplaces the transition, which we trace to the
-  isotropic-Hessian approximation under AdamW. The protocol, the per-step metrics
-  and the analysis code are released with the archived record.
+  A second-order free-energy expansion of stochastic gradient descent captures the
+  qualitative direction but misplaces the transition, a discrepancy we trace to the
+  isotropic-Hessian approximation under AdamW. The protocol, per-step metrics and
+  analysis code are released with the archived record.
 
 keywords:
   - Training Dynamics
